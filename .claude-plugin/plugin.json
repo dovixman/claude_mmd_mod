@@ -1,6 +1,6 @@
 {
   "name": "mermaid-ascii",
-  "version": "0.2.0",
+  "version": "0.0.1",
   "description": "Renders mermaid code blocks in assistant replies as Unicode or ASCII diagrams in the terminal",
   "author": {
     "name": "dovixman",
