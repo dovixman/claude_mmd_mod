@@ -1,0 +1,13 @@
+{
+  "name": "mermaid-ascii-mod",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:vendor": "bun build ./scripts/vendor-entry.ts --format esm --target browser --minify --outfile ./vendor/beautiful-mermaid.js && cp ./node_modules/beautiful-mermaid/LICENSE ./vendor/beautiful-mermaid.LICENSE",
+    "check": "tsc -p . && claude plugin validate . && claude plugin test ."
+  },
+  "devDependencies": {
+    "beautiful-mermaid": "1.1.3",
+    "typescript": "5.9.3"
+  }
+}

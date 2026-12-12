@@ -1,0 +1,37 @@
+# mermaid-ascii
+
+A Claude Code mod that draws `mermaid` code blocks in assistant replies as text diagrams in the terminal. It uses the ASCII renderer of [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) 1.1.3 (MIT), bundled in `vendor/`.
+
+## Behavior
+
+- Supported diagrams: flowchart, state, sequence, class, ER and xychart.
+- The mod renders a block when the fence closes. While the reply streams, the source shows.
+- Each box gets its own Claude Code theme colour. Boxes with the same label share one. Lines are muted.
+- A frontmatter `title` shows above the diagram.
+- When a diagram is wider than the terminal, the mod tries a compact layout, then draws a `LR` or `RL` flowchart top down.
+- The mod repairs links that the renderer draws detached from their box.
+- The source shows, with a dim line that gives the reason, when the diagram does not fit, has an unsupported type, draws nothing, is over 80 lines or 8,000 characters, or has a node id in wide characters (the renderer drops those nodes).
+- `/copy` and the stored message keep the mermaid source.
+
+## Options
+
+| Field | Values | Default |
+|---|---|---|
+| `charset` | `unicode` (box-drawing characters), `ascii` (`+`, `-`, `|`, `>`) | `unicode` |
+| `colors` | `theme` (Claude Code theme colours), `none` (plain text) | `theme` |
+
+Change it in `/config`, or in settings under `pluginConfigs["mermaid-ascii"]`.
+
+## Development
+
+```sh
+bun install
+bun run build:vendor   # rebuild vendor/beautiful-mermaid.js from the pinned package
+bun run check          # tsc, claude plugin validate, claude plugin test
+```
+
+`scripts/vendor-entry.ts` bundles only the ASCII renderer, so the SVG layout engine (elkjs) is not included.
+
+## Credits
+
+Link repair, colouring by role and box, wide-character handling and frontmatter parsing adapt code from [claude-skins](https://github.com/hellosverre/claude-skins) (MIT). See `THIRD_PARTY_NOTICES.md`.

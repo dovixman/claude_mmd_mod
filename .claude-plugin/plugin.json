@@ -1,0 +1,28 @@
+{
+  "name": "mermaid-ascii",
+  "version": "0.2.0",
+  "description": "Renders mermaid code blocks in assistant replies as Unicode or ASCII diagrams in the terminal",
+  "license": "MIT",
+  "userConfig": {
+    "charset": {
+      "type": "string",
+      "title": "Charset",
+      "description": "unicode draws box-drawing characters, ascii draws only +, -, | and >",
+      "default": "unicode",
+      "options": [
+        "unicode",
+        "ascii"
+      ]
+    },
+    "colors": {
+      "type": "string",
+      "title": "Colors",
+      "description": "theme colours boxes, lines and labels with the Claude Code theme, none draws plain text",
+      "default": "theme",
+      "options": [
+        "theme",
+        "none"
+      ]
+    }
+  }
+}
