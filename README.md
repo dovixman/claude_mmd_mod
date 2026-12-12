@@ -62,6 +62,10 @@ bun run build:vendor   # rebuild vendor/beautiful-mermaid.js from the pinned pac
 bun run check          # tsc, claude plugin validate, claude plugin test
 ```
 
+## Continuous integration
+
+The `Test` workflow (`.github/workflows/test.yml`) runs `claude plugin validate --strict .` and `claude plugin test .` on each pull request and each push to `main`.
+
 ## Release
 
 To release, change `version` in `.claude-plugin/plugin.json` and merge to `main`. The `Release` workflow (`.github/workflows/release.yml`) then creates the `mermaid-ascii--v<version>` tag and a GitHub release with generated notes. A push that keeps the same version does not release. Users get the new version with `claude plugin update`.
