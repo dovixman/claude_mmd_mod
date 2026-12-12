@@ -66,6 +66,10 @@ bun run check          # tsc, claude plugin validate, claude plugin test
 
 To release, change `version` in `.claude-plugin/plugin.json` and merge to `main`. The `Release` workflow (`.github/workflows/release.yml`) then creates the `mermaid-ascii--v<version>` tag and a GitHub release with generated notes. A push that keeps the same version does not release. Users get the new version with `claude plugin update`.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 Link repair, colouring by role and box, wide-character handling and frontmatter parsing adapt code from [claude-skins](https://github.com/hellosverre/claude-skins) (MIT). See `THIRD_PARTY_NOTICES.md`.
