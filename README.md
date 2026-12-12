@@ -1,6 +1,16 @@
 # mermaid-ascii
 
-A Claude Code mod that draws `mermaid` code blocks in assistant replies as text diagrams in the terminal. It uses the ASCII renderer of [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) 1.1.3 (MIT), bundled in `vendor/`.
+A Claude Code mod that draws `mermaid` code blocks in assistant replies as text diagrams in the terminal. It uses the ASCII renderer of [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid) (MIT).
+
+## Example
+
+Without the plugin, Claude Code shows the mermaid source:
+
+![A mermaid code block shown as source text](docs/screenshots/before.png)
+
+With the plugin, the same reply shows the diagram:
+
+![The same mermaid block drawn as a coloured box diagram](docs/screenshots/after.png)
 
 ## Behavior
 
@@ -51,6 +61,14 @@ bun install
 bun run build:vendor   # rebuild vendor/beautiful-mermaid.js from the pinned package
 bun run check          # tsc, claude plugin validate, claude plugin test
 ```
+
+## Release
+
+```sh
+bun run release 0.3.0
+```
+
+`scripts/release.sh` sets `version` in `.claude-plugin/plugin.json`, runs `bun run check`, commits and pushes, creates the `mermaid-ascii--v<version>` tag with `claude plugin tag`, and publishes a GitHub release with generated notes. Users get the new version with `claude plugin update`.
 
 `scripts/vendor-entry.ts` bundles only the ASCII renderer, so the SVG layout engine (elkjs) is not included.
 
