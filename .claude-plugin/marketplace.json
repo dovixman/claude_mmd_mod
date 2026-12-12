@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-mmd-mod",
+  "description": "Claude Code mod that renders mermaid diagrams as text in the terminal",
+  "owner": {
+    "name": "dovixman",
+    "url": "https://github.com/dovixman"
+  },
+  "plugins": [
+    {
+      "name": "mermaid-ascii",
+      "description": "Renders mermaid code blocks in assistant replies as Unicode or ASCII diagrams in the terminal",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

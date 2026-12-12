@@ -13,6 +13,28 @@ A Claude Code mod that draws `mermaid` code blocks in assistant replies as text 
 - The source shows, with a dim line that gives the reason, when the diagram does not fit, has an unsupported type, draws nothing, is over 80 lines or 8,000 characters, or has a node id in wide characters (the renderer drops those nodes).
 - `/copy` and the stored message keep the mermaid source.
 
+## Install
+
+This repository is a plugin marketplace named `claude-mmd-mod`. It lists one plugin, `mermaid-ascii`.
+
+1. Add the marketplace:
+
+   ```sh
+   claude plugin marketplace add dovixman/claude_mmd_mod
+   ```
+
+2. Install the plugin:
+
+   ```sh
+   claude plugin install mermaid-ascii@claude-mmd-mod
+   ```
+
+3. Restart Claude Code.
+
+In a session, `/plugin marketplace add dovixman/claude_mmd_mod` and `/plugin install mermaid-ascii@claude-mmd-mod` do the same.
+
+To get a new version, run `claude plugin marketplace update claude-mmd-mod`, then `claude plugin update mermaid-ascii@claude-mmd-mod`.
+
 ## Options
 
 | Field | Values | Default |
