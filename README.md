@@ -64,13 +64,7 @@ bun run check          # tsc, claude plugin validate, claude plugin test
 
 ## Release
 
-```sh
-bun run release 0.3.0
-```
-
-`scripts/release.sh` sets `version` in `.claude-plugin/plugin.json`, runs `bun run check`, commits and pushes, creates the `mermaid-ascii--v<version>` tag with `claude plugin tag`, and publishes a GitHub release with generated notes. Users get the new version with `claude plugin update`.
-
-`scripts/vendor-entry.ts` bundles only the ASCII renderer, so the SVG layout engine (elkjs) is not included.
+To release, change `version` in `.claude-plugin/plugin.json` and merge to `main`. The `Release` workflow (`.github/workflows/release.yml`) then creates the `mermaid-ascii--v<version>` tag and a GitHub release with generated notes. A push that keeps the same version does not release. Users get the new version with `claude plugin update`.
 
 ## Credits
 

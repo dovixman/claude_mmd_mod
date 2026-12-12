@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Read the plugin version
+        id: plugin
+        run: |
+          name="$(jq -r .name .claude-plugin/plugin.json)"
+          version="$(jq -r .version .claude-plugin/plugin.json)"
+          echo "tag=${name}--v${version}" >> "$GITHUB_OUTPUT"
+          echo "title=${name} ${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish a release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plugin.outputs.tag }}
+          TITLE: ${{ steps.plugin.outputs.title }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released"
+            exit 0
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TITLE" --generate-notes
