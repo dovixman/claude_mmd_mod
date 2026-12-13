@@ -1,5 +1,6 @@
 import type { Register, ThemeKey } from 'claude-code'
 
+import { DIAGRAM_GUIDANCE, drawsMermaidInChat } from './diagram-guidance'
 import type { Run, Tone } from './paint'
 import { type Charset, renderDiagram } from './render-diagram'
 
@@ -20,6 +21,11 @@ const colorOf = (tone: Tone): ThemeKey =>
 export const register: Register = (on, options) => {
   const charset: Charset = options.charset === 'ascii' ? 'ascii' : 'unicode'
   const colorMode: ColorMode = options.colors === 'none' ? 'none' : 'theme'
+
+  on('prompt.compose', async (_, e, next) => {
+    const composed = await next(e)
+    return drawsMermaidInChat(e) ? { sections: [...composed.sections, DIAGRAM_GUIDANCE] } : composed
+  })
 
   on('ui.render', MERMAID_FENCE, async ($, e, next) => {
     if (!e.props.isClosed) {

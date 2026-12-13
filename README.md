@@ -22,6 +22,7 @@ With the plugin, the same reply shows the diagram:
 - The mod repairs links that the renderer draws detached from their box.
 - The source shows, with a dim line that gives the reason, when the diagram does not fit, has an unsupported type, draws nothing, is over 80 lines or 8,000 characters, or has a node id in wide characters (the renderer drops those nodes).
 - `/copy` and the stored message keep the mermaid source.
+- In a terminal session, the mod adds a section to the system prompt. It tells the model to write diagrams in replies as `mermaid` blocks, with the supported types and the size limit.
 
 ## Install
 
