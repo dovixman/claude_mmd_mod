@@ -15,7 +15,7 @@ export type RenderOutcome =
   | { kind: 'diagram'; title: string; rows: Run[][] }
   | { kind: 'fallback'; reason: string }
 
-const MAX_SOURCE_LINES = 80
+export const MAX_SOURCE_LINES = 80
 const MAX_SOURCE_CHARS = 8000
 const MAX_DRAWN_ROWS = 120
 const CACHE_SIZE = 64
